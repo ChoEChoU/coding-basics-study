@@ -175,33 +175,88 @@ FileNotFoundError: [Errno 2] No such file or directory: 'sales.xlsx'</pre>
 
         <div class="weeks">
           <div class="weeks__head" aria-hidden="true">
-            <span>주차</span><span>내용</span><span>만드는 것</span>
+            <span>주차</span><span>배우는 것</span><span>만드는 것</span>
           </div>
           <ol class="weeks__list">
             <li class="week">
               <p class="week__no"><span class="week__num">1</span>주</p>
-              <p class="week__topic">코랩, 변수, 에러 읽는 법</p>
-              <p class="week__make"><span class="week__label">만드는 것</span>첫 프로그램</p>
+              <div class="week__body">
+                <h3 class="week__topic">코랩, 변수, 에러 읽는 법</h3>
+                <ul class="week__points">
+                  <li>코랩에서 코드 셀을 실행하고 <code>print</code>로 결과 보기</li>
+                  <li>변수에 숫자와 글자 담기, 둘의 차이</li>
+                  <li>에러 메시지를 맨 아래 줄부터 읽기 (NameError, SyntaxError, TypeError)</li>
+                </ul>
+              </div>
+              <div class="week__make">
+                <p class="week__label">만드는 것</p>
+                <p class="week__make-name">첫 프로그램</p>
+                <p class="week__make-desc">이름과 나이를 입력하면 “○○님은 내년에 ○살이에요”를 출력해요.</p>
+              </div>
             </li>
             <li class="week">
               <p class="week__no"><span class="week__num">2</span>주</p>
-              <p class="week__topic">조건문, 반복문</p>
-              <p class="week__make"><span class="week__label">만드는 것</span>숫자 맞히기 게임</p>
+              <div class="week__body">
+                <h3 class="week__topic">조건문, 반복문</h3>
+                <ul class="week__points">
+                  <li><code>if / elif / else</code>로 경우 나누기</li>
+                  <li><code>for</code>로 정해진 횟수만큼, <code>while</code>로 조건이 맞을 때까지 반복</li>
+                  <li>들여쓰기 에러 고치기</li>
+                </ul>
+              </div>
+              <div class="week__make">
+                <p class="week__label">만드는 것</p>
+                <p class="week__make-name">숫자 맞히기 게임</p>
+                <p class="week__make-desc">컴퓨터가 고른 1~100 사이 숫자를 “더 커요 / 더 작아요” 힌트로 맞혀요.</p>
+              </div>
             </li>
             <li class="week">
               <p class="week__no"><span class="week__num">3</span>주</p>
-              <p class="week__topic">리스트, 함수</p>
-              <p class="week__make"><span class="week__label">만드는 것</span>정산 계산기</p>
+              <div class="week__body">
+                <h3 class="week__topic">리스트, 함수</h3>
+                <ul class="week__points">
+                  <li>리스트에 여러 값을 담고 꺼내기, 합계와 개수 구하기</li>
+                  <li>반복문으로 리스트를 하나씩 훑기</li>
+                  <li><code>def</code>로 함수 만들기, 값을 넣고 결과 돌려받기</li>
+                </ul>
+              </div>
+              <div class="week__make">
+                <p class="week__label">만드는 것</p>
+                <p class="week__make-name">정산 계산기</p>
+                <p class="week__make-desc">모임 지출을 입력하면 1인당 금액과 누가 누구에게 얼마 보낼지 계산해요.</p>
+              </div>
             </li>
             <li class="week">
               <p class="week__no"><span class="week__num">4</span>주</p>
-              <p class="week__topic">엑셀·CSV 불러오고 정리하기</p>
-              <p class="week__make"><span class="week__label">만드는 것</span>설문 결과 정리</p>
+              <div class="week__body">
+                <h3 class="week__topic">엑셀·CSV 불러오고 정리하기</h3>
+                <ul class="week__points">
+                  <li>pandas로 엑셀과 CSV 불러오기, 파일 경로 문제 해결 (첫 화면의 그 에러)</li>
+                  <li>필요한 열만 고르기, 조건으로 행 거르기, 정렬하기</li>
+                  <li>항목별 합계와 개수 내기, 결과를 엑셀로 저장</li>
+                </ul>
+              </div>
+              <div class="week__make">
+                <p class="week__label">만드는 것</p>
+                <p class="week__make-name">설문 결과 정리</p>
+                <p class="week__make-desc">구글폼 응답 파일을 불러와 문항별 응답 수와 비율 표를 만들어요.</p>
+              </div>
             </li>
             <li class="week">
               <p class="week__no"><span class="week__num">5</span>주</p>
-              <p class="week__topic">AI가 준 코드 읽고 고치기</p>
-              <p class="week__make"><span class="week__label">만드는 것</span>내 엑셀 자동화</p>
+              <div class="week__body">
+                <h3 class="week__topic">AI가 준 코드 읽고 고치기</h3>
+                <ul class="week__points">
+                  <li>AI에게 원하는 결과를 구체적으로 요청하기 (입력 파일, 원하는 출력 모양)</li>
+                  <li>받은 코드를 한 줄씩 읽으며 무슨 일을 하는지 적어보기</li>
+                  <li>에러가 나면 메시지와 변수 값을 확인하며 직접 고치기</li>
+                </ul>
+              </div>
+              <div class="week__make">
+                <p class="week__label">만드는 것</p>
+                <p class="week__make-name">내 엑셀 자동화</p>
+                <p class="week__make-desc">학교나 일에서 반복하는 엑셀 작업 하나를 골라 자동화해요. 예를 들면 여러 시트 합치기, 매달 하는 집계 같은 거요.</p>
+              </div>
             </li>
           </ol>
         </div>

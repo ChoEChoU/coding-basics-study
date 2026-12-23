@@ -603,59 +603,99 @@ h1 {
 .weeks { margin-top: 40px; }
 .weeks__head { display: none; }
 
-.weeks__list { display: grid; gap: 10px; }
+.weeks__list { display: grid; gap: 12px; }
 
 .week {
   display: grid;
-  grid-template-columns: 64px 1fr;
+  grid-template-columns: 52px 1fr;
+  grid-template-areas: "no body" "make make";
   column-gap: 12px;
-  padding: 22px 20px 22px 18px;
+  padding: 24px 20px 20px 18px;
   background: var(--white);
-  border-radius: 16px;
+  border-radius: 18px;
 }
 .week__no {
-  grid-row: span 2;
+  grid-area: no;
   font-weight: 800;
   font-size: 1rem;
   color: var(--point);
   line-height: 1;
 }
 .week__num {
-  font-size: 2.75rem;
+  font-size: 2.5rem;
   letter-spacing: -0.04em;
   margin-right: 2px;
 }
+.week__body { grid-area: body; min-width: 0; }
 .week__topic {
   font-size: 1.25rem;
   font-weight: 800;
-  line-height: 1.45;
+  line-height: 1.4;
   letter-spacing: -0.02em;
 }
+.week__points {
+  margin-top: 12px;
+  display: grid;
+  gap: 6px;
+}
+.week__points li {
+  position: relative;
+  padding-left: 16px;
+  font-size: .9844rem;
+  line-height: 1.6;
+  color: #2C2C36;
+}
+.week__points li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: .72em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--point);
+}
+.week__points code {
+  font-family: var(--font-mono);
+  font-size: .9em;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: #EEEFF4;
+  white-space: nowrap;
+}
+
 .week__make {
-  margin-top: 10px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 10px;
-  font-size: 1.0625rem;
-  font-weight: 700;
-  color: var(--ink);
+  grid-area: make;
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #F3F2FF;
 }
 .week__label {
-  display: inline-block;
   font-size: .8125rem;
   font-weight: 700;
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: #ECEAFF;   /* 포인트색 글자 6:1 */
-  color: var(--point);
+  color: var(--point);     /* #F3F2FF 위 6:1 */
+}
+.week__make-name {
+  margin-top: 2px;
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+.week__make-desc {
+  margin-top: 4px;
+  font-size: .9375rem;
+  line-height: 1.6;
+  color: #3C3C46;
 }
 
 /* 마지막 주: 도착점 강조 */
 .week:last-child { background: var(--point); color: var(--white); }
 .week:last-child .week__no,
-.week:last-child .week__make { color: var(--white); }
-.week:last-child .week__label { background: var(--white); color: var(--point); }
+.week:last-child .week__points li,
+.week:last-child .week__label,
+.week:last-child .week__make-desc { color: var(--white); }
+.week:last-child .week__points li::before { background: var(--white); }
+.week:last-child .week__make { background: rgba(255, 255, 255, .14); }
 
 /* ===== 4. 진행자 ===== */
 .section--host { background: var(--ink); color: var(--white); }
@@ -911,24 +951,25 @@ fieldset.field > legend { margin-bottom: 8px; }
 
   .weeks__head {
     display: grid;
-    grid-template-columns: 110px 1fr 300px;
-    gap: 24px;
+    grid-template-columns: 96px 1fr 300px;
+    gap: 32px;
     padding: 0 32px 12px;
     font-size: .9375rem;
     font-weight: 700;
     color: var(--muted);
   }
   .week {
-    grid-template-columns: 110px 1fr 300px;
-    column-gap: 24px;
-    align-items: center;
-    padding: 26px 32px;
+    grid-template-columns: 96px 1fr 300px;
+    grid-template-areas: "no body make";
+    column-gap: 32px;
+    align-items: start;
+    padding: 32px;
   }
-  .week__no { grid-row: auto; }
   .week__num { font-size: 3.25rem; }
   .week__topic { font-size: 1.5rem; }
-  .week__make { margin-top: 0; font-size: 1.25rem; font-weight: 800; }
-  .week__label { display: none; }
+  .week__points li { font-size: 1.0625rem; }
+  .week__make { margin-top: 0; padding: 18px 20px; }
+  .week__make-name { font-size: 1.25rem; }
 
   .steps { grid-template-columns: repeat(4, 1fr); gap: 16px; }
   .step {
@@ -1003,4 +1044,20 @@ fieldset.field > legend { margin-bottom: 8px; }
   margin: 16px 0 40px;
   font-size: 1.25rem;
   color: var(--muted);
+}
+
+/* 태블릿: 커리큘럼은 2단 (3단이면 가운데가 너무 좁음) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .weeks__head { display: none; }
+  .week {
+    grid-template-columns: 96px 1fr;
+    grid-template-areas: "no body" "no make";
+  }
+  .week__make { margin-top: 20px; }
+}
+
+/* 데스크톱: 표 머리에 '만드는 것'이 있으니 상자 안 라벨은 숨김 */
+@media (min-width: 1024px) {
+  .week__label { display: none; }
+  .week__make-name { margin-top: 0; }
 }

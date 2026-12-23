@@ -272,8 +272,8 @@ FileNotFoundError: [Errno 2] No such file or directory: 'sales.xlsx'</pre>
 
         <!-- 지원서는 Web3Forms(https://web3forms.com)로 보내고, 메일로 받아요. -->
         <form class="apply-form" id="apply-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
-          <!-- TODO: web3forms.com에서 받은 Access Key로 바꾸세요. 공개돼도 괜찮은 키예요. -->
-          <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+          <!-- Web3Forms Access Key (공개돼도 괜찮은 키예요. 받는 메일을 바꾸려면 web3forms.com에서 새 키를 받아 교체) -->
+          <input type="hidden" name="access_key" value="70aa82fd-43cb-488c-84e1-61274e980f62">
           <input type="hidden" name="subject" value="[코딩 기초 스터디] 새 지원서">
           <input type="hidden" name="from_name" value="코딩 기초 스터디">
           <input type="hidden" name="가능한 시간대" id="times-value" value="">

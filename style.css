@@ -603,14 +603,15 @@ h1 {
 .weeks { margin-top: 40px; }
 .weeks__head { display: none; }
 
-.weeks__list { border-top: 1.5px solid var(--ink); }
+.weeks__list { display: grid; gap: 10px; }
 
 .week {
   display: grid;
-  grid-template-columns: 72px 1fr;
+  grid-template-columns: 64px 1fr;
   column-gap: 12px;
-  padding: 22px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 22px 20px 22px 18px;
+  background: var(--white);
+  border-radius: 16px;
 }
 .week__no {
   grid-row: span 2;
@@ -625,23 +626,36 @@ h1 {
   margin-right: 2px;
 }
 .week__topic {
-  font-size: 1.1875rem;
-  font-weight: 700;
+  font-size: 1.25rem;
+  font-weight: 800;
   line-height: 1.45;
+  letter-spacing: -0.02em;
 }
 .week__make {
-  margin-top: 6px;
-  color: var(--muted);
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--ink);
 }
 .week__label {
   display: inline-block;
   font-size: .8125rem;
   font-weight: 700;
-  margin-right: 8px;
-  padding: 0 8px;
-  border-radius: 6px;
-  border: 1px solid var(--muted);
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #ECEAFF;   /* 포인트색 글자 6:1 */
+  color: var(--point);
 }
+
+/* 마지막 주: 도착점 강조 */
+.week:last-child { background: var(--point); color: var(--white); }
+.week:last-child .week__no,
+.week:last-child .week__make { color: var(--white); }
+.week:last-child .week__label { background: var(--white); color: var(--point); }
 
 /* ===== 4. 진행자 ===== */
 .section--host { background: var(--ink); color: var(--white); }
@@ -897,23 +911,23 @@ fieldset.field > legend { margin-bottom: 8px; }
 
   .weeks__head {
     display: grid;
-    grid-template-columns: 120px 1fr 280px;
+    grid-template-columns: 110px 1fr 300px;
     gap: 24px;
-    padding-bottom: 12px;
-    font-size: .875rem;
+    padding: 0 32px 12px;
+    font-size: .9375rem;
     font-weight: 700;
     color: var(--muted);
   }
   .week {
-    grid-template-columns: 120px 1fr 280px;
+    grid-template-columns: 110px 1fr 300px;
     column-gap: 24px;
     align-items: center;
-    padding: 28px 0;
+    padding: 26px 32px;
   }
   .week__no { grid-row: auto; }
   .week__num { font-size: 3.25rem; }
-  .week__topic { font-size: 1.375rem; }
-  .week__make { margin-top: 0; font-size: 1.125rem; font-weight: 700; color: var(--ink); }
+  .week__topic { font-size: 1.5rem; }
+  .week__make { margin-top: 0; font-size: 1.25rem; font-weight: 800; }
   .week__label { display: none; }
 
   .steps { grid-template-columns: repeat(4, 1fr); gap: 16px; }

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>코딩 기초 스터디 · AI가 준 코드를 읽고 고치는 5주</title>
+  <meta name="description" content="AI가 준 코드를 읽고, 고치고, 내 일에 써먹는 데까지. 코딩이 처음인 사람을 위한 5주 스터디예요. 주 1회 90분, 신촌 또는 홍대, 6명.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="AI가 코딩 다 해주는데 왜 나는 못 쓸까?">
+  <meta property="og:description" content="AI가 준 코드를 읽고, 고치고, 내 일에 써먹는 데까지. 코딩이 처음인 사람을 위한 5주 스터디예요.">
+  <!-- 카카오톡·인스타 미리보기는 절대 주소가 필요해요. 배포 주소가 정해지면 https://주소/poster.png 로 바꿔주세요. -->
+  <meta property="og:image" content="poster.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="wordmark" href="#top">코딩 기초 스터디</a>
+      <a class="header-cta" href="#apply">지원하기</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. 첫 화면 -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <p class="kicker">코딩 기초 스터디 · 6명 모집</p>
+          <h1 id="hero-title">AI가 코딩 다 해주는데 <span class="nowrap">왜 나는</span> <span class="nowrap">못 쓸까?</span></h1>
+          <p class="lead">AI가 준 코드를 읽고, 고치고, 내 일에 써먹는 데까지. 코딩이 처음인 사람을 위한 5주 스터디예요.</p>
+          <a class="btn btn--primary" id="hero-cta" href="#apply">지원하기</a>
+
+          <dl class="facts">
+            <div class="facts__item">
+              <dt>일정</dt>
+              <dd>주 1회 90분, 총 5주</dd>
+            </div>
+            <div class="facts__item">
+              <dt>장소</dt>
+              <dd>신촌 또는 홍대</dd>
+            </div>
+            <div class="facts__item">
+              <dt>인원</dt>
+              <dd>6명</dd>
+            </div>
+            <div class="facts__item">
+              <dt>대상</dt>
+              <dd>전공 무관</dd>
+            </div>
+            <!-- TODO: 참가비가 정해지면 여기에 facts__item을 하나 더 추가하세요. -->
+          </dl>
+        </div>
+
+        <figure class="chat-figure">
+          <div class="chat" id="chat" aria-label="AI에게 코드를 부탁한 대화 예시">
+            <div class="chat__bar">
+              <span class="chat__dot" aria-hidden="true"></span>
+              <span class="chat__name">AI 어시스턴트</span>
+            </div>
+
+            <ol class="chat__list">
+              <li class="msg msg--me" data-step>
+                <p class="bubble">엑셀 불러오는 코드 짜줘</p>
+                <time class="msg__time">오후 11:02</time>
+              </li>
+              <li class="msg msg--ai" data-step>
+                <span class="msg__who">AI</span>
+                <div class="bubble">
+                  <p>완성했습니다. 바로 실행해 보세요.</p>
+                  <pre class="bubble__code"><code><span class="tok-kw">import</span> pandas <span class="tok-kw">as</span> pd
+df = pd.read_excel(<span class="tok-str">"sales.xlsx"</span>)</code></pre>
+                </div>
+                <span class="typing" aria-hidden="true"><i></i><i></i><i></i></span>
+              </li>
+              <li class="msg msg--me" data-step>
+                <p class="bubble bubble--error">FileNotFoundError: sales.xlsx</p>
+                <time class="msg__time">오후 11:04</time>
+              </li>
+              <li class="msg msg--ai" data-step>
+                <span class="msg__who">AI</span>
+                <p class="bubble">수정했습니다. 이제 잘 될 거예요.</p>
+                <time class="msg__time">오후 11:04</time>
+                <span class="typing" aria-hidden="true"><i></i><i></i><i></i></span>
+              </li>
+              <li class="msg msg--me" data-step>
+                <p class="bubble">또 에러 나는데</p>
+                <time class="msg__time">오전 12:37</time>
+              </li>
+              <li class="msg msg--ai" data-step>
+                <span class="msg__who">AI</span>
+                <p class="bubble">죄송합니다. 다시 수정했습니다.</p>
+                <time class="msg__time">오전 12:37</time>
+                <span class="typing" aria-hidden="true"><i></i><i></i><i></i></span>
+              </li>
+            </ol>
+
+            <div class="chat__input">
+              <span class="sr-only">입력 중인 메시지: 그냥 손으로 할게</span>
+              <span class="chat__field" aria-hidden="true"><span id="chat-typed" data-text="그냥 손으로 할게">그냥 손으로 할게</span><span class="caret"></span></span>
+              <span class="chat__send" aria-hidden="true">전송</span>
+            </div>
+          </div>
+          <figcaption class="memo memo--chat" id="chat-memo">이렇게 끝나지 않으려고 배워요</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. 직접 고쳐보기 -->
+    <section class="section section--fix" id="fix" aria-labelledby="fix-title">
+      <div class="wrap">
+        <h2 id="fix-title" class="section__title">이 에러, 지금 고쳐볼래요?</h2>
+        <p class="section__lead">위 대화에 나온 그 에러예요. 내 폴더에는 <strong>12월매출.xlsx</strong>가 있는데, 코드에는 다른 이름이 적혀 있어요. 코드의 파일 이름을 고치고 실행해 보세요.</p>
+
+        <div class="fix">
+          <div class="folder" aria-labelledby="folder-title">
+            <p class="folder__title" id="folder-title">내 폴더</p>
+            <ul class="folder__list">
+              <li class="file">
+                <span class="file__type">IPYNB</span>
+                <span class="file__name">분석.ipynb</span>
+              </li>
+              <li class="file file--target">
+                <span class="file__type">XLSX</span>
+                <span class="file__name">12월매출.xlsx</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="editor">
+            <p class="memo memo--fix" aria-hidden="true">따옴표 안 이름만 고치면 돼요</p>
+            <form class="code" id="fix-form" autocomplete="off">
+              <div class="code__bar">
+                <span class="code__file">분석.ipynb</span>
+                <button type="submit" class="btn btn--run">실행</button>
+              </div>
+              <div class="code__body">
+                <div class="code__line"><span class="ln" aria-hidden="true">1</span><span><span class="tok-kw">import</span> pandas <span class="tok-kw">as</span> pd</span></div>
+                <div class="code__line"><span class="ln" aria-hidden="true">2</span><span></span></div>
+                <div class="code__line"><span class="ln" aria-hidden="true">3</span><span>df = pd.read_excel(<span class="code__arg"><span class="tok-str">"</span><label class="sr-only" for="fix-input">코드에 적을 파일 이름</label><input class="code__input" id="fix-input" type="text" value="sales.xlsx" spellcheck="false" autocapitalize="off" autocorrect="off" aria-describedby="fix-hint"><span class="tok-str">"</span>)</span></span></div>
+                <div class="code__line"><span class="ln" aria-hidden="true">4</span><span><span class="tok-fn">print</span>(df)</span></div>
+              </div>
+              <p class="sr-only" id="fix-hint">폴더에 있는 파일 이름을 입력하고 실행 버튼을 누르거나 엔터를 누르세요.</p>
+            </form>
+
+            <div class="output" aria-labelledby="output-title">
+              <p class="output__title" id="output-title">출력</p>
+              <div class="output__body" id="fix-output" aria-live="polite">
+                <pre class="output__error">Traceback (most recent call last):
+  File "분석.ipynb", line 3, in &lt;module&gt;
+FileNotFoundError: [Errno 2] No such file or directory: 'sales.xlsx'</pre>
+              </div>
+            </div>
+            <div class="fix__result" id="fix-result" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 커리큘럼 -->
+    <section class="section" id="curriculum" aria-labelledby="curriculum-title">
+      <div class="wrap">
+        <h2 id="curriculum-title" class="section__title">5주 동안 이렇게 해요</h2>
+        <p class="section__lead">매주 개념을 배우고, 그걸로 작은 걸 하나씩 만들어요.</p>
+
+        <div class="weeks">
+          <div class="weeks__head" aria-hidden="true">
+            <span>주차</span><span>내용</span><span>만드는 것</span>
+          </div>
+          <ol class="weeks__list">
+            <li class="week">
+              <p class="week__no"><span class="week__num">1</span>주</p>
+              <p class="week__topic">코랩, 변수, 에러 읽는 법</p>
+              <p class="week__make"><span class="week__label">만드는 것</span>첫 프로그램</p>
+            </li>
+            <li class="week">
+              <p class="week__no"><span class="week__num">2</span>주</p>
+              <p class="week__topic">조건문, 반복문</p>
+              <p class="week__make"><span class="week__label">만드는 것</span>숫자 맞히기 게임</p>
+            </li>
+            <li class="week">
+              <p class="week__no"><span class="week__num">3</span>주</p>
+              <p class="week__topic">리스트, 함수</p>
+              <p class="week__make"><span class="week__label">만드는 것</span>정산 계산기</p>
+            </li>
+            <li class="week">
+              <p class="week__no"><span class="week__num">4</span>주</p>
+              <p class="week__topic">엑셀·CSV 불러오고 정리하기</p>
+              <p class="week__make"><span class="week__label">만드는 것</span>설문 결과 정리</p>
+            </li>
+            <li class="week">
+              <p class="week__no"><span class="week__num">5</span>주</p>
+              <p class="week__topic">AI가 준 코드 읽고 고치기</p>
+              <p class="week__make"><span class="week__label">만드는 것</span>내 엑셀 자동화</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 진행자 -->
+    <section class="section section--host" id="host" aria-labelledby="host-title">
+      <div class="wrap host">
+        <div class="host__who">
+          <h2 id="host-title" class="section__title">진행자</h2>
+          <p class="host__name">MIN</p>
+          <p class="host__desc">CS 전공, 의료 AI 엔지니어 3년차</p>
+        </div>
+        <blockquote class="host__quote">
+          <p>전공자든 비전공자든 기초에서 막히는 지점은 거의 똑같더라고요. 그 지점을 건너뛰지 않는 게 이 스터디에서 제일 중요해요.</p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- 5. 지원 절차 -->
+    <section class="section" id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <h2 id="process-title" class="section__title">지원하면 이렇게 진행돼요</h2>
+        <ol class="steps">
+          <li class="step"><span class="step__no">1</span><span class="step__text">지원서 작성</span></li>
+          <li class="step"><span class="step__no">2</span><span class="step__text">내용 확인 후 연락</span></li>
+          <li class="step"><span class="step__no">3</span><span class="step__text">3일 안에 결과 안내</span></li>
+          <li class="step"><span class="step__no">4</span><span class="step__text">스터디 시작</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 id="faq-title" class="section__title">자주 묻는 질문</h2>
+        <div class="faq">
+          <div class="qa">
+            <h3 class="qa__q">진짜 하나도 모르는데 괜찮을까요?</h3>
+            <p class="qa__a">네, 코드를 한 줄도 안 써본 분 기준으로 설명해요.</p>
+          </div>
+          <div class="qa">
+            <h3 class="qa__q">AI가 다 해주는데 왜 배워요?</h3>
+            <p class="qa__a">코드를 받는 건 누구나 할 수 있어요. 읽고 고칠 수 있어야 내 일에 쓸 수 있고요.</p>
+          </div>
+          <div class="qa">
+            <h3 class="qa__q">준비물이 있나요?</h3>
+            <p class="qa__a">노트북만 있으면 돼요. 실습은 구글 코랩에서 해서 따로 설치할 게 없어요.</p>
+          </div>
+          <div class="qa">
+            <h3 class="qa__q">과제가 있나요?</h3>
+            <p class="qa__a">매주 15~30분 정도의 짧은 복습 과제가 있어요. 제출은 자율이에요.</p>
+          </div>
+          <div class="qa">
+            <h3 class="qa__q">지원하면 다 받아주나요?</h3>
+            <p class="qa__a">6명만 함께해서 지원 동기와 가능한 시간을 보고 정해요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 지원 폼 -->
+    <section class="section section--apply" id="apply" aria-labelledby="apply-title">
+      <div class="wrap">
+        <h2 id="apply-title" class="section__title">지원서</h2>
+        <p class="section__lead"><span class="req-mark" aria-hidden="true">*</span> 표시가 있는 칸은 꼭 채워주세요.</p>
+
+        <form class="apply-form" id="apply-form" action="https://formsubmit.co/74b2f47e327c20147270d81803dea3f9" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="[코딩 기초 스터디] 새 지원서">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" id="next-url" value="">
+          <input type="hidden" name="가능한 시간대" id="times-value" value="">
+
+          <div class="honey" aria-hidden="true">
+            <label for="honey">이 칸은 비워두세요</label>
+            <input type="text" id="honey" name="_honey" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="field" data-required="text">
+            <label class="field__label" for="f-name">이름 <span class="req-mark" aria-hidden="true">*</span></label>
+            <input class="input" id="f-name" name="이름" type="text" autocomplete="name" required aria-describedby="f-name-err">
+            <p class="field__error" id="f-name-err" hidden></p>
+          </div>
+
+          <fieldset class="field" data-required="radio" data-error="현재 상태를 골라주세요.">
+            <legend class="field__label">현재 상태 <span class="req-mark" aria-hidden="true">*</span></legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="현재 상태" value="학생" required><span>학생</span></label>
+              <label class="choice"><input type="radio" name="현재 상태" value="휴학생"><span>휴학생</span></label>
+              <label class="choice"><input type="radio" name="현재 상태" value="취업 준비 중"><span>취업 준비 중</span></label>
+              <label class="choice"><input type="radio" name="현재 상태" value="직장인"><span>직장인</span></label>
+              <label class="choice"><input type="radio" name="현재 상태" value="기타"><span>기타</span></label>
+            </div>
+            <p class="field__error" hidden></p>
+          </fieldset>
+
+          <div class="field" data-required="text">
+            <label class="field__label" for="f-org">소속 <span class="req-mark" aria-hidden="true">*</span></label>
+            <p class="field__help" id="f-org-help">학교와 학과, 회사 등 지금 다니는 곳을 적어주세요.</p>
+            <input class="input" id="f-org" name="소속" type="text" autocomplete="organization" required aria-describedby="f-org-help f-org-err">
+            <p class="field__error" id="f-org-err" hidden></p>
+          </div>
+
+          <fieldset class="field" data-required="radio" data-error="코딩 경험을 골라주세요.">
+            <legend class="field__label">코딩 경험 <span class="req-mark" aria-hidden="true">*</span></legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="코딩 경험" value="완전 처음" required><span>완전 처음</span></label>
+              <label class="choice"><input type="radio" name="코딩 경험" value="배우다 멈춤"><span>배우다 멈춤</span></label>
+              <label class="choice"><input type="radio" name="코딩 경험" value="기초 문법은 앎"><span>기초 문법은 앎</span></label>
+            </div>
+            <p class="field__error" hidden></p>
+          </fieldset>
+
+          <div class="field" data-required="text">
+            <label class="field__label" for="f-contact">연락처 <span class="req-mark" aria-hidden="true">*</span></label>
+            <p class="field__help" id="f-contact-help">전화번호나 카카오톡 아이디를 적어주세요.</p>
+            <input class="input" id="f-contact" name="연락처" type="text" autocomplete="tel" required aria-describedby="f-contact-help f-contact-err">
+            <p class="field__error" id="f-contact-err" hidden></p>
+          </div>
+
+          <fieldset class="field" data-required="checkbox" data-error="가능한 시간대를 하나 이상 골라주세요." id="times-field">
+            <legend class="field__label">가능한 시간대 <span class="req-mark" aria-hidden="true">*</span></legend>
+            <p class="field__help">되는 시간을 모두 골라주세요.</p>
+            <div class="choices">
+              <label class="choice"><input type="checkbox" value="평일 오후" data-time><span>평일 오후</span></label>
+              <label class="choice"><input type="checkbox" value="평일 저녁" data-time><span>평일 저녁</span></label>
+              <label class="choice"><input type="checkbox" value="주말 오후" data-time><span>주말 오후</span></label>
+              <label class="choice"><input type="checkbox" value="주말 저녁" data-time><span>주말 저녁</span></label>
+            </div>
+            <p class="field__error" hidden></p>
+          </fieldset>
+
+          <div class="field" data-required="text">
+            <label class="field__label" for="f-why">지원 동기 <span class="req-mark" aria-hidden="true">*</span></label>
+            <p class="field__help" id="f-why-help">코딩으로 해보고 싶은 일이 있다면 같이 적어주세요.</p>
+            <textarea class="input input--area" id="f-why" name="지원 동기" rows="5" required aria-describedby="f-why-help f-why-err"></textarea>
+            <p class="field__error" id="f-why-err" hidden></p>
+          </div>
+
+          <fieldset class="field">
+            <legend class="field__label">알게 된 경로 <span class="optional">선택</span></legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="알게 된 경로" value="인스타그램"><span>인스타그램</span></label>
+              <label class="choice"><input type="radio" name="알게 된 경로" value="에브리타임"><span>에브리타임</span></label>
+              <label class="choice"><input type="radio" name="알게 된 경로" value="지인"><span>지인</span></label>
+              <label class="choice"><input type="radio" name="알게 된 경로" value="기타"><span>기타</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label class="field__label" for="f-ask">궁금한 점 <span class="optional">선택</span></label>
+            <textarea class="input input--area" id="f-ask" name="궁금한 점" rows="3"></textarea>
+          </div>
+
+          <div class="field field--consent" data-required="consent" data-error="개인정보 수집에 동의해야 지원할 수 있어요.">
+            <label class="consent" for="f-consent">
+              <input type="checkbox" id="f-consent" name="개인정보 동의" value="동의함" required aria-describedby="f-consent-err">
+              <span>수집한 개인정보(이름, 소속, 연락처 등)는 선발 안내에만 쓰고, 스터디가 끝나면 바로 파기합니다. 이에 동의해요. <span class="req-mark" aria-hidden="true">*</span></span>
+            </label>
+            <p class="field__error" id="f-consent-err" hidden></p>
+          </div>
+
+          <p class="form-alert" id="form-alert" role="alert" hidden></p>
+          <button type="submit" class="btn btn--primary btn--block" id="submit-btn">지원서 보내기</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>코딩 기초 스터디 · 진행 MIN</p>
+      <p>궁금한 점은 지원서의 ‘궁금한 점’ 칸에 남겨주세요.</p>
+    </div>
+  </footer>
+
+  <a class="sticky-cta" id="sticky-cta" href="#apply">지원하기</a>
+
+  <script src="script.js"></script>
+</body>
+</html>

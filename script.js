@@ -183,13 +183,73 @@
     var form = document.getElementById("apply-form");
     if (!form) return;
 
-    var nextInput = document.getElementById("next-url");
     var timesValue = document.getElementById("times-value");
     var alertBox = document.getElementById("form-alert");
     var submitBtn = document.getElementById("submit-btn");
+    var successUrl = new URL("success.html", window.location.href).href;
 
-    // 제출 후 돌아올 주소: 지금 페이지 기준 success.html 절대 주소
-    nextInput.value = new URL("success.html", window.location.href).href;
+    var SEND_TIMEOUT = 25000; // 이 시간 안에 답이 없으면 다시 시도 안내
+    var SLOW_NOTICE = 6000;   // 이 시간이 지나면 '조금 오래 걸려요' 안내
+    var sending = false;
+
+    function showAlert(msg) {
+      alertBox.textContent = msg;
+      alertBox.hidden = false;
+    }
+
+    function setSending(on, label) {
+      sending = on;
+      submitBtn.disabled = on;
+      submitBtn.textContent = label || (on ? "보내는 중..." : "지원서 보내기");
+    }
+
+    async function send() {
+      var data = Object.fromEntries(new FormData(form));
+
+      // 스팸 방지 칸이 체크됐으면 봇: 보내지 않고 완료 화면으로
+      if (form.querySelector("#botcheck").checked) {
+        window.location.href = successUrl;
+        return;
+      }
+      if (!data.access_key || data.access_key.indexOf("YOUR_") === 0) {
+        showAlert("지원서 받는 설정이 아직 안 끝났어요. 운영자에게 알려주세요.");
+        console.error("Web3Forms access_key가 비어 있어요. index.html의 access_key 값을 바꾸세요.");
+        return;
+      }
+
+      setSending(true);
+      alertBox.hidden = true;
+      var controller = new AbortController();
+      var timer = setTimeout(function () { controller.abort(); }, SEND_TIMEOUT);
+      var slow = setTimeout(function () {
+        showAlert("조금 오래 걸리고 있어요. 이 화면을 닫지 말고 잠시만 기다려 주세요.");
+      }, SLOW_NOTICE);
+
+      try {
+        var res = await fetch(form.action, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(data),
+          signal: controller.signal
+        });
+        var json = await res.json().catch(function () { return {}; });
+        if (res.ok && json.success) {
+          window.location.href = successUrl;
+          return;
+        }
+        console.error("Web3Forms 응답:", res.status, json);
+        showAlert("지원서를 보내지 못했어요. 잠시 후 다시 눌러주세요.");
+      } catch (err) {
+        console.error("지원서 전송 실패:", err);
+        showAlert(err.name === "AbortError"
+          ? "응답이 너무 늦어요. 잠시 후 다시 눌러주세요. 쓴 내용은 그대로 있어요."
+          : "인터넷 연결을 확인하고 다시 눌러주세요. 쓴 내용은 그대로 있어요.");
+      } finally {
+        clearTimeout(timer);
+        clearTimeout(slow);
+      }
+      setSending(false);
+    }
 
     var fields = Array.prototype.slice.call(form.querySelectorAll("[data-required]"));
 
@@ -250,6 +310,9 @@
     });
 
     form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (sending) return;
+
       // 시간대 체크박스를 하나의 값으로 합치기
       var times = Array.prototype.slice.call(form.querySelectorAll("[data-time]:checked"))
         .map(function (c) { return c.value; });
@@ -265,9 +328,7 @@
       });
 
       if (firstBad) {
-        e.preventDefault();
-        alertBox.textContent = "빠진 칸이 " + badCount + "개 있어요. 빨간 안내를 확인해 주세요.";
-        alertBox.hidden = false;
+        showAlert("빠진 칸이 " + badCount + "개 있어요. 빨간 안내를 확인해 주세요.");
         var focusTarget = firstBad.querySelector("input:not([type=hidden]), textarea");
         if (focusTarget) {
           focusTarget.focus({ preventScroll: true });
@@ -276,15 +337,12 @@
         return;
       }
 
-      alertBox.hidden = true;
-      submitBtn.disabled = true;
-      submitBtn.textContent = "보내는 중...";
+      send();
     });
 
     // 뒤로가기로 돌아왔을 때 버튼 되살리기
     window.addEventListener("pageshow", function () {
-      submitBtn.disabled = false;
-      submitBtn.textContent = "지원서 보내기";
+      setSending(false);
     });
   }
 

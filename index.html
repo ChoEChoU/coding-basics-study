@@ -270,16 +270,18 @@ FileNotFoundError: [Errno 2] No such file or directory: 'sales.xlsx'</pre>
         <h2 id="apply-title" class="section__title">지원서</h2>
         <p class="section__lead"><span class="req-mark" aria-hidden="true">*</span> 표시가 있는 칸은 꼭 채워주세요.</p>
 
-        <form class="apply-form" id="apply-form" action="https://formsubmit.co/74b2f47e327c20147270d81803dea3f9" method="POST" novalidate>
-          <input type="hidden" name="_subject" value="[코딩 기초 스터디] 새 지원서">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_next" id="next-url" value="">
+        <!-- 지원서는 Web3Forms(https://web3forms.com)로 보내고, 메일로 받아요. -->
+        <form class="apply-form" id="apply-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <!-- TODO: web3forms.com에서 받은 Access Key로 바꾸세요. 공개돼도 괜찮은 키예요. -->
+          <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+          <input type="hidden" name="subject" value="[코딩 기초 스터디] 새 지원서">
+          <input type="hidden" name="from_name" value="코딩 기초 스터디">
           <input type="hidden" name="가능한 시간대" id="times-value" value="">
 
+          <!-- 스팸 방지: 사람에게는 안 보이는 칸. 체크돼 있으면 봇으로 보고 버려요. -->
           <div class="honey" aria-hidden="true">
-            <label for="honey">이 칸은 비워두세요</label>
-            <input type="text" id="honey" name="_honey" tabindex="-1" autocomplete="off">
+            <label for="botcheck">이 칸은 비워두세요</label>
+            <input type="checkbox" id="botcheck" name="botcheck" tabindex="-1" autocomplete="off">
           </div>
 
           <div class="field" data-required="text">

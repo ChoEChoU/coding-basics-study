@@ -48,7 +48,7 @@
             </div>
             <div class="facts__item">
               <dt>장소</dt>
-              <dd>신촌 또는 홍대</dd>
+              <dd>조율</dd>
             </div>
             <div class="facts__item">
               <dt>인원</dt>
@@ -111,7 +111,7 @@ df = pd.read_excel(<span class="tok-str">"sales.xlsx"</span>)</code></pre>
               <span class="chat__send" aria-hidden="true">전송</span>
             </div>
           </div>
-          <figcaption class="memo memo--chat" id="chat-memo">이렇게 끝나지 않으려고 배워요</figcaption>
+          <figcaption class="memo memo--chat" id="chat-memo">이렇게 끝나지 않으려고 배웁니다!</figcaption>
         </figure>
       </div>
     </section>
@@ -119,7 +119,7 @@ df = pd.read_excel(<span class="tok-str">"sales.xlsx"</span>)</code></pre>
     <!-- 2. 직접 고쳐보기 -->
     <section class="section section--fix" id="fix" aria-labelledby="fix-title">
       <div class="wrap">
-        <h2 id="fix-title" class="section__title">이 에러, 지금 고쳐볼래요?</h2>
+        <h2 id="fix-title" class="section__title">한번 디버깅 해볼까요?</h2>
         <p class="section__lead">위 대화에 나온 그 에러예요. 내 폴더에는 <strong>12월매출.xlsx</strong>가 있는데, 코드에는 다른 이름이 적혀 있어요. 코드의 파일 이름을 고치고 실행해 보세요.</p>
 
         <div class="fix">
@@ -345,6 +345,22 @@ FileNotFoundError: [Errno 2] No such file or directory: 'sales.xlsx'</pre>
             <p class="field__error" id="f-name-err" hidden></p>
           </div>
 
+          <fieldset class="field" data-required="radio" data-error="성별을 골라주세요.">
+            <legend class="field__label">성별 <span class="req-mark" aria-hidden="true">*</span></legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="성별" value="남성" required><span>남성</span></label>
+              <label class="choice"><input type="radio" name="성별" value="여성"><span>여성</span></label>
+              <label class="choice"><input type="radio" name="성별" value="밝히지 않음"><span>밝히지 않음</span></label>
+            </div>
+            <p class="field__error" hidden></p>
+          </fieldset>
+
+          <div class="field" data-required="text" data-pattern="^[0-9]{1,2}$" data-pattern-error="나이는 숫자로 적어주세요. 예: 23">
+            <label class="field__label" for="f-age">나이 <span class="req-mark" aria-hidden="true">*</span></label>
+            <input class="input input--short" id="f-age" name="나이" type="text" inputmode="numeric" autocomplete="off" maxlength="2" required aria-describedby="f-age-err">
+            <p class="field__error" id="f-age-err" hidden></p>
+          </div>
+
           <fieldset class="field" data-required="radio" data-error="현재 상태를 골라주세요.">
             <legend class="field__label">현재 상태 <span class="req-mark" aria-hidden="true">*</span></legend>
             <div class="choices">
@@ -358,10 +374,17 @@ FileNotFoundError: [Errno 2] No such file or directory: 'sales.xlsx'</pre>
           </fieldset>
 
           <div class="field" data-required="text">
-            <label class="field__label" for="f-org">소속 <span class="req-mark" aria-hidden="true">*</span></label>
-            <p class="field__help" id="f-org-help">학교와 학과, 회사 등 지금 다니는 곳을 적어주세요.</p>
-            <input class="input" id="f-org" name="소속" type="text" autocomplete="organization" required aria-describedby="f-org-help f-org-err">
+            <label class="field__label" for="f-org">소속 상세 <span class="req-mark" aria-hidden="true">*</span></label>
+            <p class="field__help" id="f-org-help">학생이면 학교·학과·학년, 직장인이면 회사·직무를 적어주세요.</p>
+            <input class="input" id="f-org" name="소속 상세" type="text" autocomplete="organization" required aria-describedby="f-org-help f-org-err">
             <p class="field__error" id="f-org-err" hidden></p>
+          </div>
+
+          <div class="field" data-required="text">
+            <label class="field__label" for="f-home">거주지 <span class="req-mark" aria-hidden="true">*</span></label>
+            <p class="field__help" id="f-home-help">구·동 정도만 적어주세요. 예: 마포구 서교동</p>
+            <input class="input" id="f-home" name="거주지" type="text" autocomplete="off" required aria-describedby="f-home-help f-home-err">
+            <p class="field__error" id="f-home-err" hidden></p>
           </div>
 
           <fieldset class="field" data-required="radio" data-error="코딩 경험을 골라주세요.">
@@ -374,24 +397,75 @@ FileNotFoundError: [Errno 2] No such file or directory: 'sales.xlsx'</pre>
             <p class="field__error" hidden></p>
           </fieldset>
 
-          <div class="field" data-required="text">
-            <label class="field__label" for="f-contact">연락처 <span class="req-mark" aria-hidden="true">*</span></label>
-            <p class="field__help" id="f-contact-help">전화번호나 카카오톡 아이디를 적어주세요.</p>
-            <input class="input" id="f-contact" name="연락처" type="text" autocomplete="tel" required aria-describedby="f-contact-help f-contact-err">
+          <div class="field" data-required="text" data-pattern="^01[016789][-\s]?[0-9]{3,4}[-\s]?[0-9]{4}$" data-pattern-error="전화번호를 010-1234-5678 형식으로 적어주세요.">
+            <label class="field__label" for="f-contact">전화번호 <span class="req-mark" aria-hidden="true">*</span></label>
+            <p class="field__help" id="f-contact-help">결과는 이 번호로 연락드려요. 예: 010-1234-5678</p>
+            <input class="input" id="f-contact" name="전화번호" type="tel" inputmode="tel" autocomplete="tel" maxlength="13" required aria-describedby="f-contact-help f-contact-err">
             <p class="field__error" id="f-contact-err" hidden></p>
           </div>
 
           <fieldset class="field" data-required="checkbox" data-error="가능한 시간대를 하나 이상 골라주세요." id="times-field">
             <legend class="field__label">가능한 시간대 <span class="req-mark" aria-hidden="true">*</span></legend>
-            <p class="field__help">되는 시간을 모두 골라주세요.</p>
-            <div class="choices">
-              <label class="choice"><input type="checkbox" value="평일 오후" data-time><span>평일 오후</span></label>
-              <label class="choice"><input type="checkbox" value="평일 저녁" data-time><span>평일 저녁</span></label>
-              <label class="choice"><input type="checkbox" value="주말 오후" data-time><span>주말 오후</span></label>
-              <label class="choice"><input type="checkbox" value="주말 저녁" data-time><span>주말 저녁</span></label>
+            <p class="field__help">되는 칸을 모두 눌러주세요. 이 중 한 번, 주 1회 90분으로 정해요.</p>
+            <div class="slots">
+              <div class="slots__row">
+                <span class="slots__day" aria-hidden="true">월</span>
+                <label class="slot"><input type="checkbox" data-time data-day="월" value="10~13시"><span><span class="sr-only">월요일 </span>10~13시</span></label>
+                <label class="slot"><input type="checkbox" data-time data-day="월" value="13~16시"><span><span class="sr-only">월요일 </span>13~16시</span></label>
+                <label class="slot"><input type="checkbox" data-time data-day="월" value="16~19시"><span><span class="sr-only">월요일 </span>16~19시</span></label>
+                <label class="slot"><input type="checkbox" data-time data-day="월" value="19~22시"><span><span class="sr-only">월요일 </span>19~22시</span></label>
+              </div>
+              <div class="slots__row">
+                <span class="slots__day" aria-hidden="true">화</span>
+                <label class="slot"><input type="checkbox" data-time data-day="화" value="10~13시"><span><span class="sr-only">화요일 </span>10~13시</span></label>
+                <label class="slot"><input type="checkbox" data-time data-day="화" value="13~16시"><span><span class="sr-only">화요일 </span>13~16시</span></label>
+                <label class="slot"><input type="checkbox" data-time data-day="화" value="16~19시"><span><span class="sr-only">화요일 </span>16~19시</span></label>
+                <label class="slot"><input type="checkbox" data-time data-day="화" value="19~22시"><span><span class="sr-only">화요일 </span>19~22시</span></label>
+              </div>
+              <div class="slots__row">
+                <span class="slots__day" aria-hidden="true">수</span>
+                <label class="slot"><input type="checkbox" data-time data-day="수" value="10~13시"><span><span class="sr-only">수요일 </span>10~13시</span></label>
+                <label class="slot"><input type="checkbox" data-time data-day="수" value="13~16시"><span><span class="sr-only">수요일 </span>13~16시</span></label>
+                <label class="slot"><input type="checkbox" data-time data-day="수" value="16~19시"><span><span class="sr-only">수요일 </span>16~19시</span></label>
+                <label class="slot"><input type="checkbox" data-time data-day="수" value="19~22시"><span><span class="sr-only">수요일 </span>19~22시</span></label>
+              </div>
+              <div class="slots__row">
+                <span class="slots__day" aria-hidden="true">목</span>
+                <label class="slot"><input type="checkbox" data-time data-day="목" value="10~13시"><span><span class="sr-only">목요일 </span>10~13시</span></label>
+                <label class="slot"><input type="checkbox" data-time data-day="목" value="13~16시"><span><span class="sr-only">목요일 </span>13~16시</span></label>
+                <label class="slot"><input type="checkbox" data-time data-day="목" value="16~19시"><span><span class="sr-only">목요일 </span>16~19시</span></label>
+                <label class="slot"><input type="checkbox" data-time data-day="목" value="19~22시"><span><span class="sr-only">목요일 </span>19~22시</span></label>
+              </div>
+              <div class="slots__row">
+                <span class="slots__day" aria-hidden="true">금</span>
+                <label class="slot"><input type="checkbox" data-time data-day="금" value="10~13시"><span><span class="sr-only">금요일 </span>10~13시</span></label>
+                <label class="slot"><input type="checkbox" data-time data-day="금" value="13~16시"><span><span class="sr-only">금요일 </span>13~16시</span></label>
+                <label class="slot"><input type="checkbox" data-time data-day="금" value="16~19시"><span><span class="sr-only">금요일 </span>16~19시</span></label>
+                <label class="slot"><input type="checkbox" data-time data-day="금" value="19~22시"><span><span class="sr-only">금요일 </span>19~22시</span></label>
+              </div>
+              <div class="slots__row slots__row--weekend">
+                <span class="slots__day" aria-hidden="true">토</span>
+                <label class="slot"><input type="checkbox" data-time data-day="토" value="10~13시"><span><span class="sr-only">토요일 </span>10~13시</span></label>
+                <label class="slot"><input type="checkbox" data-time data-day="토" value="13~16시"><span><span class="sr-only">토요일 </span>13~16시</span></label>
+                <label class="slot"><input type="checkbox" data-time data-day="토" value="16~19시"><span><span class="sr-only">토요일 </span>16~19시</span></label>
+                <label class="slot"><input type="checkbox" data-time data-day="토" value="19~22시"><span><span class="sr-only">토요일 </span>19~22시</span></label>
+              </div>
+              <div class="slots__row">
+                <span class="slots__day" aria-hidden="true">일</span>
+                <label class="slot"><input type="checkbox" data-time data-day="일" value="10~13시"><span><span class="sr-only">일요일 </span>10~13시</span></label>
+                <label class="slot"><input type="checkbox" data-time data-day="일" value="13~16시"><span><span class="sr-only">일요일 </span>13~16시</span></label>
+                <label class="slot"><input type="checkbox" data-time data-day="일" value="16~19시"><span><span class="sr-only">일요일 </span>16~19시</span></label>
+                <label class="slot"><input type="checkbox" data-time data-day="일" value="19~22시"><span><span class="sr-only">일요일 </span>19~22시</span></label>
+              </div>
             </div>
             <p class="field__error" hidden></p>
           </fieldset>
+
+          <div class="field">
+            <label class="field__label" for="f-time-note">시간 메모 <span class="optional">선택</span></label>
+            <p class="field__help" id="f-time-note-help">예: 화요일은 8시 이후만 돼요. 1월 둘째 주는 어려워요.</p>
+            <textarea class="input input--area" id="f-time-note" name="시간 메모" rows="2" aria-describedby="f-time-note-help"></textarea>
+          </div>
 
           <div class="field" data-required="text">
             <label class="field__label" for="f-why">지원 동기 <span class="req-mark" aria-hidden="true">*</span></label>

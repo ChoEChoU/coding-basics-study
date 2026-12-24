@@ -260,9 +260,12 @@
       var msg = "";
       if (type === "text") {
         var input = field.querySelector("input, textarea");
+        var pattern = field.getAttribute("data-pattern");
         if (!input.value.trim()) {
           var label = field.querySelector(".field__label").childNodes[0].textContent.trim();
           msg = label + (/[가-힣]/.test(label) && hasBatchim(label) ? "을" : "를") + " 적어주세요.";
+        } else if (pattern && !new RegExp(pattern).test(input.value.trim())) {
+          msg = field.getAttribute("data-pattern-error");
         }
       } else if (type === "radio") {
         if (!field.querySelector("input[type=radio]:checked")) msg = field.getAttribute("data-error");
@@ -313,10 +316,15 @@
       e.preventDefault();
       if (sending) return;
 
-      // 시간대 체크박스를 하나의 값으로 합치기
-      var times = Array.prototype.slice.call(form.querySelectorAll("[data-time]:checked"))
-        .map(function (c) { return c.value; });
-      timesValue.value = times.join(", ");
+      // 시간대 체크박스를 요일별로 묶어 하나의 값으로: "월(13~16시, 19~22시) / 수(16~19시)"
+      var byDay = {};
+      var order = [];
+      Array.prototype.slice.call(form.querySelectorAll("[data-time]:checked")).forEach(function (c) {
+        var d = c.getAttribute("data-day");
+        if (!byDay[d]) { byDay[d] = []; order.push(d); }
+        byDay[d].push(c.value);
+      });
+      timesValue.value = order.map(function (d) { return d + "(" + byDay[d].join(", ") + ")"; }).join(" / ");
 
       var firstBad = null;
       var badCount = 0;

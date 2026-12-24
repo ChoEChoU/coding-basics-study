@@ -262,7 +262,7 @@
         var input = field.querySelector("input, textarea");
         var pattern = field.getAttribute("data-pattern");
         if (!input.value.trim()) {
-          var label = field.querySelector(".field__label").childNodes[0].textContent.trim();
+          var label = field.querySelector(".field__label").childNodes[0].textContent.replace(/\s*\(.*\)\s*$/, "").trim();
           msg = label + (/[가-힣]/.test(label) && hasBatchim(label) ? "을" : "를") + " 적어주세요.";
         } else if (pattern && !new RegExp(pattern).test(input.value.trim())) {
           msg = field.getAttribute("data-pattern-error");
